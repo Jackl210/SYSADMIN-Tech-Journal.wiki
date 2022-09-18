@@ -1,0 +1,59 @@
+In this lab, we configured our DHCP box on CentOS, and learned about SSH into a box as well as the linux terminal. 
+
+The following actions were completed
+
+1. CentOS Linux box was created and added to the LAN
+2. Using nmtui application, network settings were updated and static IP was set
+3. Added privelaged user
+
+     a. Root user was used
+     b. Root password is Ch@mpl@1n22!
+     c. command "systemctl restart network" refreshes networking ("networking" on ubuntu)
+     d. useradd command to add user (jack-adm)
+     e. usermod command -aG wheel jack-adm (wheel is admin group on cent) gave privelaged access
+     f. sudo -i takes user up to root without issuing sudo before every command
+4. Added A and PTR record on the DNS box to add dhcp01-jack to the domain
+5. Remotely accessed linux box from wks01-jack VIA ssh
+6. Created a directory located in the home directory called sys255 (path: /home/sys255)
+7. Added another directory under that called assignment (path: /home/sys255/assignment)
+8. Learned to use the history command (in this case, we used "history | head -n 10" to print the first 10 commands issued)
+
+------------------------------------------------------------------------------------------------------------
+
+Useful linux commands: 
+
+     sudo : elevates user to root for single command
+
+     systemctl : configuration settings for the system
+
+     history : views the commands issued in the CLI
+
+     cat : views contents of a file
+
+     ls : list files in a directory (-l modifier provides more details and cleaner appearance in CLI)
+
+     pwd : shows present working directory
+
+     cd : change directory (/home can be accessed with ~)
+
+     mkdir : make new directory (easier to complete in the directory you want to list the new one under)
+
+     tree : lists the paths in the file structure in an organized drop down tree (to install: "yum install -y tree")
+
+     groups : shows groups the user is added to 
+
+     vim [filename] : vim is a text editor and this opens the file in question in the CLI text editor
+
+     nano [filename] : nano is another text editor. See above
+
+     useradd [username] : adds new user
+
+     passwd [insert password here] : sets password for newly created user
+
+     /etc/passwd : file contains all user information on the system
+
+     info [command you want to learn about] : provides information about commands
+
+     whoami : lists current logged in user
+
+     
