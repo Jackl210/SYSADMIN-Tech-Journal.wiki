@@ -1,0 +1,86 @@
+In this lab, we worked with file permissions in linux, and learned how to edit permissions and deal with accessibility in a file system between users. 
+
+1) We created groups (marketing, management) using the [groupadd] command (groupadd "group_name"
+
+2) We created directories (marketing, management) using the [mkdir] command (mkdir directory_name /"file location"/)
+
+3) We added users (bob, fred, alice, charlie) using the [useradd] command
+
+4) We added users to their respective groups using the [usermod] command
+     [usermod -aG /"group name"]
+
+IMPORTANT COMMANDS:----------------------------------------------------------------------------------------
+
+a. [ls] command lists contents of directory (just filenames)
+1. [-l] modifier shows the long version of the list
+2. [-ld] 
+3. [-t] modifier shows contents of directory in last-modified order
+4. [-a] modifier (think /all) lists all the files in the current directory INCLUDING the hidden files
+
+
+b. [chown] changes ownership properties of a file/directory (chown "user" "file")
+1. (chown "group" "file") changes ownership properties of the group for the file
+2. (chown "user":"group" "file") changes ownership properties of file for user and group at the same time
+
+c. [chgroup] changes group properties for a file/directory (chgrp "group" "file")
+
+--------------------------------------------------------------------------------------------------------------
+
+LEARN TO USE THE BINARY OPERATORS FOR CHANGING PERMISSIONS!!!
+
+rwx is read write and execute
+
+rwx rwx rwx
+111 111 111
+    OR
+000 000 000
+
+The binary conversions for rwx are below
+
+rwx rwx rwx
+421 421 421
+
+The following are the numerical combinations for converting rwxrwxrwx to simple binary digits
+rwx = 4+2+1 = 7
+rw- = 4+2+0 = 6
+r-x = 4+0+1 = 5
+-wx = 0+2+1 = 3
+r-- = 4+0+0 = 4
+-w- = 0+2+0 = 2
+--x = 0+0+1 = 1
+
+TO IMPLEMENT THIS CHART:------------------------------------------------------------------------
+
+[chmod]:
+     chmod (digit 1 for user)(digit 2 for group)(digit 3 for other) "file_name"
+OR
+     chmod u=(desired combo) g=(desired combo) o=(desired combo) "file_name"
+     combos for above are (rwx, rw, rx, wx, r, w, x)
+
+EXAMPLE:----------------------------------------------------------------------------------------
+
+101 000 100 would be equal to r_x ___ r__
+This converts from binary so [chmod 504 "file"] would be equal to the line above
+
+HOW TO USE SYMBOLIC MODE:-----------------------------------------------------------------------
+
+Access levels:
+     r = read
+     w = write
+     x = execute
+
+Identities:
+     u = user
+     g = group
+     o = other
+
+Task operators:
+     "+" = grant privilege
+     "-" = remove privilege
+     "=" = set privilege
+
+TO USE SYMBOLIC OPERATORS:
+
+chmod u{+=-}rwx , g{+=-}rwx , o{+=-}rwx "file_or_directory_name"
+
+FIND MORE INFORMATION [HERE](https://www.redhat.com/sysadmin/manage-permissions)
