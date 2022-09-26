@@ -1,0 +1,16 @@
+In this lab, we secured our linux box's root user from being accessed through an SSH shell. 
+
+For research, I followed the instruction on this page here: [SECURING SSH](https://www.tecmint.com/disable-or-enable-ssh-root-login-and-limit-ssh-access-in-linux/#:~:text=To%20disable%20root%20login%2C%20open,with%20your%20choice%20of%20editor.&text=Search%20for%20the%20following%20line%20in%20the%20file.&text=Remove%20the%20%27%23%27%20from%20the%20beginning%20of%20the%20line) 
+
+The steps I took were as follows:
+
+Access configuration file via the Admin user with elevated privileges
+Edit configuration file to deny access by removing the "#" and replacing the "yes" at the end of the allow access line with a "no"
+Log out of the root user, then exit out of the SSH
+Attempt to SSH into the box via the account "root@dhcp01-jack"
+When this failed, I SSH-ed back in as the Admin user, and ran a "sudo -i" to regain access to the root user
+From there, I ran a cat command to view the access logs and learn what was happening. 
+
+By denying access, we changed the ID value of the root user to 0, and the requirement of login to >= 1000
+
+0 =/= 1000, so no login permitted. 
